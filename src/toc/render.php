@@ -132,20 +132,20 @@ if ( $has_title ) {
 	$extra['aria-label'] = __( 'Table of contents', 'werun-blocks-community' );
 }
 ?>
-<nav <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore ?>>
+<nav <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
 	<?php if ( $collapse ) : ?>
 		<details class="wrbc-toc__details" open data-wrbc-toc-details>
 			<summary class="wrbc-toc__title wrbc-toc__summary" id="<?php echo esc_attr( $uid ); ?>-title">
-				<span class="wrbc-toc__title-text"><?php echo $title; // phpcs:ignore -- wrbc_rich() / esc_html() ?></span>
-				<?php echo wrbc_icon( 'chevron-down', array( 'class' => 'wrbc-toc__chevron' ) ); // phpcs:ignore ?>
+				<span class="wrbc-toc__title-text"><?php echo $title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() / esc_html(). ?></span>
+				<?php echo wrbc_icon( 'chevron-down', array( 'class' => 'wrbc-toc__chevron' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon() output. ?>
 			</summary>
-			<div class="wrbc-toc__body"><?php echo $list; // phpcs:ignore -- built from escaped parts ?></div>
+			<div class="wrbc-toc__body"><?php echo $list; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts. ?></div>
 		</details>
 	<?php else : ?>
 		<?php if ( $has_title ) : ?>
-			<p class="wrbc-toc__title" id="<?php echo esc_attr( $uid ); ?>-title"><?php echo $title; // phpcs:ignore -- wrbc_rich() ?></p>
+			<p class="wrbc-toc__title" id="<?php echo esc_attr( $uid ); ?>-title"><?php echo $title; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich(). ?></p>
 		<?php endif; ?>
-		<div class="wrbc-toc__body"><?php echo $list; // phpcs:ignore -- built from escaped parts ?></div>
+		<div class="wrbc-toc__body"><?php echo $list; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts. ?></div>
 	<?php endif; ?>
 </nav>
 <?php

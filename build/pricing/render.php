@@ -74,8 +74,8 @@ if ( wrbc_on( $a, 'showHeader' ) && '' !== trim( wp_strip_all_tags( wrbc_text( $
 	$extra['aria-labelledby'] = $uid . '-title';
 }
 ?>
-<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore ?>>
-	<?php echo wrbc_section_header( $a, $uid ); // phpcs:ignore ?>
+<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
+	<?php echo wrbc_section_header( $a, $uid ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>
 
 	<?php if ( $toggle ) : ?>
 		<div class="wrbc-pricing__switch-wrap<?php echo 'center' === $a['headerAlign'] ? ' is-center' : ''; ?>">
@@ -104,7 +104,7 @@ if ( wrbc_on( $a, 'showHeader' ) && '' !== trim( wp_strip_all_tags( wrbc_text( $
 	<?php endif; ?>
 
 	<div class="wrbc-pricing__grid" id="<?php echo esc_attr( $uid ); ?>-plans" role="list">
-		<?php echo $content; // phpcs:ignore -- rendered inner blocks ?>
+		<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered inner blocks. ?>
 	</div>
 </section>
 <?php

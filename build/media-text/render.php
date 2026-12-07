@@ -340,7 +340,7 @@ if ( $has_title || $show_text || $points || $show_btn ) :
 			<?php // role="list": Safari drops the list semantics of a list-style: none list. ?>
 			<ul class="wrbc-media-text__points" role="list">
 				<?php foreach ( $points as $line ) : ?>
-					<li class="wrbc-media-text__point"><?php echo wrbc_icon( $a['pointsIcon'] ?? array() ); // phpcs:ignore ?><span><?php echo wrbc_rich( $line ); // phpcs:ignore ?></span></li>
+					<li class="wrbc-media-text__point"><?php echo wrbc_icon( $a['pointsIcon'] ?? array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon() output. ?><span><?php echo wrbc_rich( $line ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></span></li>
 				<?php endforeach; ?>
 			</ul>
 		<?php endif; ?>
@@ -348,11 +348,11 @@ if ( $has_title || $show_text || $points || $show_btn ) :
 			<p class="wrbc-media-text__actions">
 				<?php if ( $has_url ) : ?>
 					<?php // "Learn more" alone doesn't say where it goes: the title describes it (WCAG 2.4.4). ?>
-					<a class="<?php echo esc_attr( $btn_class ); ?>" <?php echo wrbc_link_attrs( $btn_url, $new_tab ); // phpcs:ignore ?><?php echo $has_title ? ' aria-describedby="' . esc_attr( $uid . '-title' ) . '"' : ''; ?>>
-						<span><?php echo wrbc_rich( $a['buttonLabel'] ); // phpcs:ignore ?></span><?php echo wrbc_icon( $a['buttonIcon'] ?? array() ); // phpcs:ignore ?><?php echo wrbc_new_tab_note( $new_tab ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside ?>
+					<a class="<?php echo esc_attr( $btn_class ); ?>" <?php echo wrbc_link_attrs( $btn_url, $new_tab ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?><?php echo $has_title ? ' aria-describedby="' . esc_attr( $uid . '-title' ) . '"' : ''; ?>>
+						<span><?php echo wrbc_rich( $a['buttonLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></span><?php echo wrbc_icon( $a['buttonIcon'] ?? array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon() output. ?><?php echo wrbc_new_tab_note( $new_tab ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside ?>
 					</a>
 				<?php else : ?>
-					<span class="wrbc-media-text__btn-text"><?php echo wrbc_rich( $a['buttonLabel'] ); // phpcs:ignore ?></span>
+					<span class="wrbc-media-text__btn-text"><?php echo wrbc_rich( $a['buttonLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></span>
 				<?php endif; ?>
 			</p>
 		<?php endif; ?>

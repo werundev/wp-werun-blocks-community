@@ -105,14 +105,14 @@ if ( $get( 'reveal', true ) ) {
 	$extra['data-wrbc-reveal'] = '';
 }
 ?>
-<div <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore ?>>
+<div <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
 	<?php if ( $show_icon || $show_badge ) : ?>
 		<div class="wrbc-feature__top">
 			<?php if ( $show_icon ) : ?>
-				<?php echo $icon_html; // phpcs:ignore -- escaped by wrbc_icon_wrap() ?>
+				<?php echo $icon_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by wrbc_icon_wrap(). ?>
 			<?php endif; ?>
 			<?php if ( $show_badge ) : ?>
-				<span class="wrbc-feature__badge"><?php echo wrbc_rich( $a['badge'] ); // phpcs:ignore ?></span>
+				<span class="wrbc-feature__badge"><?php echo wrbc_rich( $a['badge'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></span>
 			<?php endif; ?>
 		</div>
 	<?php endif; ?>
@@ -127,17 +127,17 @@ if ( $get( 'reveal', true ) ) {
 				unset( $no_links['a'] );
 				$title = '<a class="wrbc-feature__stretched" ' . wrbc_link_attrs( $a['linkUrl'], $a['linkNewTab'] ) . '>' . wp_kses( $title, $no_links ) . $new_tab . '</a>';
 			}
-			printf( '<h%1$d class="wrbc-feature__title" id="%2$s-title">%3$s</h%1$d>', (int) $level, esc_attr( $uid ), $title ); // phpcs:ignore
+			printf( '<h%1$d class="wrbc-feature__title" id="%2$s-title">%3$s</h%1$d>', (int) $level, esc_attr( $uid ), $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() and wp_kses() above.
 			?>
 		<?php endif; ?>
 		<?php if ( $show_text ) : ?>
-			<p class="wrbc-feature__text"<?php echo $show_link && ! $card_link && $uid . '-text' === $described ? ' id="' . esc_attr( $described ) . '"' : ''; ?>><?php echo wrbc_rich( $a['text'] ); // phpcs:ignore ?></p>
+			<p class="wrbc-feature__text"<?php echo $show_link && ! $card_link && $uid . '-text' === $described ? ' id="' . esc_attr( $described ) . '"' : ''; ?>><?php echo wrbc_rich( $a['text'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></p>
 		<?php endif; ?>
 		<?php if ( $show_link && ! $card_link ) : ?>
-			<a class="wrbc-feature__link wrbc-btn <?php echo 'button' === $link_style ? 'wrbc-btn--outline' : 'wrbc-btn--link'; ?>" <?php echo wrbc_link_attrs( $a['linkUrl'], $a['linkNewTab'] ); // phpcs:ignore ?><?php echo '' !== $described ? ' aria-describedby="' . esc_attr( $described ) . '"' : ''; ?>>
-				<span><?php echo wrbc_rich( $link_label ); // phpcs:ignore ?></span>
-				<?php echo wrbc_icon( array( 'name' => 'arrow-right', 'anim' => 'nudge-x', 'trigger' => 'hover' ), array( 'class' => 'wrbc-feature__arrow' ) ); // phpcs:ignore ?>
-				<?php echo $new_tab; // phpcs:ignore -- escaped above ?>
+			<a class="wrbc-feature__link wrbc-btn <?php echo 'button' === $link_style ? 'wrbc-btn--outline' : 'wrbc-btn--link'; ?>" <?php echo wrbc_link_attrs( $a['linkUrl'], $a['linkNewTab'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?><?php echo '' !== $described ? ' aria-describedby="' . esc_attr( $described ) . '"' : ''; ?>>
+				<span><?php echo wrbc_rich( $link_label ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></span>
+				<?php echo wrbc_icon( array( 'name' => 'arrow-right', 'anim' => 'nudge-x', 'trigger' => 'hover' ), array( 'class' => 'wrbc-feature__arrow' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon() output. ?>
+				<?php echo $new_tab; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
 			</a>
 		<?php endif; ?>
 	</div>

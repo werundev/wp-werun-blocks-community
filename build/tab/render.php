@@ -57,16 +57,16 @@ if ( $vars ) {
 	$extra['style'] = wrbc_css_vars( $vars );
 }
 ?>
-<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore ?>>
+<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
 	<?php
 	if ( '' !== trim( wp_strip_all_tags( $label ) ) ) {
-		printf( '<h%1$d class="wrbc-tab__heading">%2$s</h%1$d>', (int) $level, $label ); // phpcs:ignore -- wrbc_rich()
+		printf( '<h%1$d class="wrbc-tab__heading">%2$s</h%1$d>', (int) $level, $label ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich().
 	} else {
 		// No label: the tabs block names it "Tab N" (it knows the position).
 		printf( '<h%1$d class="wrbc-tab__heading" data-wrbc-tab-fallback></h%1$d>', (int) $level );
 	}
 	?>
-	<div class="wrbc-tab__content"><?php echo $content; // phpcs:ignore -- rendered inner blocks ?></div>
+	<div class="wrbc-tab__content"><?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered inner blocks. ?></div>
 </section>
 <?php
 } )( $attributes, $content, $block );

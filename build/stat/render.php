@@ -310,11 +310,11 @@ $label_html = '' !== $label ? '<p class="wrbc-stat__label">' . wrbc_rich( $a['la
 // Reading order follows what is seen: a label shown above comes first.
 $main = 'above' === $get( 'labelPosition', 'below' ) ? $label_html . $number_html : $number_html . $label_html;
 ?>
-<div <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore ?>>
-	<?php echo $icon_html; // phpcs:ignore -- wrbc_icon_wrap() output ?>
-	<div class="wrbc-stat__main"><?php echo $main; // phpcs:ignore -- escaped above ?></div>
+<div <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
+	<?php echo $icon_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon_wrap() output. ?>
+	<div class="wrbc-stat__main"><?php echo $main; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?></div>
 	<?php if ( $show_desc ) : ?>
-		<p class="wrbc-stat__desc"><?php echo wrbc_rich( $a['description'] ); // phpcs:ignore ?></p>
+		<p class="wrbc-stat__desc"><?php echo wrbc_rich( $a['description'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></p>
 	<?php endif; ?>
 </div>
 <?php

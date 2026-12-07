@@ -50,7 +50,7 @@ final class Calendly extends Provider {
 		if ( null !== $p ) {
 			$value = ltrim( $p['path'], '/' );
 		}
-		$path = self::match( rtrim( $value, '/' ), '#^[A-Za-z0-9_-]{1,64}(/[A-Za-z0-9_-]{1,64})?$#' );
+		$path = self::matching( rtrim( $value, '/' ), '#^[A-Za-z0-9_-]{1,64}(/[A-Za-z0-9_-]{1,64})?$#' );
 		if ( null === $path ) {
 			return null;
 		}

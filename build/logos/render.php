@@ -226,7 +226,7 @@ if ( 'grid' === $layout ) :
 	?>
 	<ul class="wrbc-logos__list wrbc-logos__grid" role="list">
 		<?php foreach ( $items as $wrbc_item ) : ?>
-			<li class="wrbc-logos__item"<?php echo $reveal ? ' data-wrbc-reveal' : ''; ?>><?php echo $wrbc_item[1]; // phpcs:ignore -- built above, escaped ?></li>
+			<li class="wrbc-logos__item"<?php echo $reveal ? ' data-wrbc-reveal' : ''; ?>><?php echo $wrbc_item[1]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built above, escaped. ?></li>
 		<?php endforeach; ?>
 	</ul>
 	<?php
@@ -235,19 +235,19 @@ elseif ( 'marquee' === $layout ) :
 	<div class="wrbc-logos__marquee"<?php echo $reveal ? ' data-wrbc-reveal' : ''; ?>>
 		<?php // Its name says what pressing it does, like the carousels' play button (no aria-pressed): view.js toggles .is-paused, the CSS swaps icon and name. ?>
 		<button type="button" class="wrbc-logos__btn wrbc-logos__pause" data-wrbc-marquee-pause>
-			<?php echo wrbc_icon( 'pause', array( 'class' => 'wrbc-logos__when-playing' ) ) . wrbc_icon( 'play', array( 'class' => 'wrbc-logos__when-paused' ) ); // phpcs:ignore ?>
+			<?php echo wrbc_icon( 'pause', array( 'class' => 'wrbc-logos__when-playing' ) ) . wrbc_icon( 'play', array( 'class' => 'wrbc-logos__when-paused' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon() output. ?>
 			<span class="wrbc-sr-only wrbc-logos__when-playing"><?php esc_html_e( 'Pause the moving logos', 'werun-blocks-community' ); ?></span>
 			<span class="wrbc-sr-only wrbc-logos__when-paused"><?php esc_html_e( 'Play the moving logos', 'werun-blocks-community' ); ?></span>
 		</button>
 		<div class="wrbc-logos__rail">
 			<ul class="wrbc-logos__list" role="list">
 				<?php foreach ( $items as $wrbc_item ) : ?>
-					<li class="wrbc-logos__item"><?php echo $wrbc_item[1]; // phpcs:ignore -- escaped ?></li>
+					<li class="wrbc-logos__item"><?php echo $wrbc_item[1]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped. ?></li>
 				<?php endforeach; ?>
 			</ul>
 			<ul class="wrbc-logos__list wrbc-logos__copy" role="list" aria-hidden="true">
 				<?php foreach ( $items as $wrbc_item ) : ?>
-					<li class="wrbc-logos__item"><?php echo $wrbc_logo_html( $wrbc_item[0], true ); // phpcs:ignore -- escaped ?></li>
+					<li class="wrbc-logos__item"><?php echo $wrbc_logo_html( $wrbc_item[0], true ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped. ?></li>
 				<?php endforeach; ?>
 			</ul>
 		</div>
@@ -275,7 +275,7 @@ else :
 	// The carousel's root (data-wrbc-carousel, role, name) is the section itself, above.
 	?>
 	<div class="wrbc-logos__carousel wrbc-carousel--controls-<?php echo esc_attr( $position ); ?>" style="<?php echo esc_attr( $carousel_style ); ?>"<?php echo $reveal ? ' data-wrbc-reveal' : ''; ?>>
-		<?php echo 'top' === $position ? $controls : ''; // phpcs:ignore -- escaped above ?>
+		<?php echo 'top' === $position ? $controls : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
 		<?php
 		// The track scrolls with the keyboard once focused (arrows, Home, End),
 		// so it's a named group in the tab order (a name needs a role; as
@@ -286,18 +286,18 @@ else :
 		?>
 		<div class="wrbc-carousel__track wrbc-logos__track" id="<?php echo esc_attr( $uid ); ?>-track" data-wrbc-track<?php echo $track_a11y; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above ?>>
 			<?php foreach ( $items as $wrbc_item ) : ?>
-				<div class="wrbc-logos__item" data-wrbc-slide><?php echo $wrbc_item[1]; // phpcs:ignore -- escaped ?></div>
+				<div class="wrbc-logos__item" data-wrbc-slide><?php echo $wrbc_item[1]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped. ?></div>
 			<?php endforeach; ?>
 		</div>
-		<?php echo 'top' !== $position ? $controls : ''; // phpcs:ignore -- escaped above ?>
+		<?php echo 'top' !== $position ? $controls : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
 	</div>
 	<?php
 endif;
 $body = ob_get_clean();
 ?>
-<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore ?>>
-	<?php echo wrbc_section_header( $a, $uid ); // phpcs:ignore ?>
-	<?php echo $body; // phpcs:ignore -- built above, escaped ?>
+<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
+	<?php echo wrbc_section_header( $a, $uid ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>
+	<?php echo $body; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built above, escaped. ?>
 </section>
 <?php
 } )( $attributes, $content, $block );

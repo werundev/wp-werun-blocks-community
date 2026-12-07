@@ -62,7 +62,7 @@ final class Zoho extends Provider {
 			$region = (string) array_search( substr( $p['host'], 6 ), $this->regions(), true );
 			$value  = $p['path'];
 		}
-		$path = self::match( $value, '#^/[A-Za-z0-9_.-]{1,64}/form/[A-Za-z0-9_-]{1,100}/formperma/[A-Za-z0-9_-]{10,100}$#' );
+		$path = self::matching( $value, '#^/[A-Za-z0-9_.-]{1,64}/form/[A-Za-z0-9_-]{1,100}/formperma/[A-Za-z0-9_-]{10,100}$#' );
 		if ( null === $path || ! isset( $this->regions()[ $region ] ) ) {
 			return null;
 		}

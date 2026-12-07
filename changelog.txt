@@ -2,6 +2,11 @@
 
 Every release, newest first. Each entry is also the description of its GitHub release, and readme.txt repeats the latest one under == Changelog ==.
 
+= 1.2.1 =
+* Maintenance release: nothing changes in how the blocks look or work.
+* Every line that prints markup escaped earlier in the code now names the code check it answers and says where the escaping happens, so automated security scans can tell those lines apart from unescaped output.
+* A helper of the form providers has a new name, so PHP compatibility checks no longer read it as PHP 8 code. The plugin still runs on PHP 7.4 or later.
+
 = 1.2.0 =
 * The Integrations screen follows werun.dev's newest look: a softer light ground, white cards with a fine border and a soft shadow, rounded corners, a light header with a pastel wash, and tags on a soft colour with a dot.
 * Settings tabs look like the werun.dev customers area: the open one is a white tile with a dark mark. Switches have a round knob, and fields get a blue ring when you type in them.

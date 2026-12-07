@@ -27,7 +27,7 @@ foreach ( (array) $block->context as $key => $value ) {
 // What the cards sit on: the testimonials block's background, or the one around it.
 $ctx['surface'] = wrbc_context_background( $block );
 
-echo wrbc_testimonial_card( // phpcs:ignore -- escaped inside
+echo wrbc_testimonial_card( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 	array(
 		'id'         => wrbc_uid( $a, 'wrbc-testi' ),
 		'wrapper'    => 'block',

@@ -155,8 +155,8 @@ $play_icon = '<svg class="wrbc-video__play-svg" viewBox="0 0 24 24" width="24" h
 		$consent_attr = ( $e['third_party'] && 'inherit' !== ( $a['consent'] ?? 'inherit' ) ) ? ' data-wrbc-consent-mode="' . esc_attr( $e['consent'] ) . '"' : '';
 		?>
 		<?php // The stage is always dark (#0b0b0f): its focus rings and links take the light tokens. ?>
-		<div class="wrbc-video__stage wrbc-is-dark" data-wrbc-video="<?php echo esc_attr( $json ); ?>"<?php echo $consent_attr; // phpcs:ignore ?>>
-			<?php echo $poster_html; // phpcs:ignore ?>
+		<div class="wrbc-video__stage wrbc-is-dark" data-wrbc-video="<?php echo esc_attr( $json ); ?>"<?php echo $consent_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>>
+			<?php echo $poster_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image(), or escaped above. ?>
 			<?php if ( 'background' === $mode ) : ?>
 				<?php // No src: wrbc-video sets it unless reduced motion / Save-Data, so nothing downloads without JS. ?>
 				<video class="wrbc-video__bg" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" data-wrbc-backdrop="image"></video>
@@ -173,7 +173,7 @@ $play_icon = '<svg class="wrbc-video__play-svg" viewBox="0 0 24 24" width="24" h
 					<?php echo $note ? 'aria-describedby="' . esc_attr( $uid . '-note' ) . '"' : ''; ?>
 				>
 					<span class="wrbc-video__play-btn" aria-hidden="true">
-						<?php echo $play_icon; // phpcs:ignore -- fixed markup ?>
+						<?php echo $play_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup. ?>
 						<?php if ( 'pill' === $style ) : ?>
 							<span class="wrbc-video__play-text"><?php esc_html_e( 'Play video', 'werun-blocks-community' ); ?></span>
 						<?php endif; ?>
@@ -196,27 +196,27 @@ $play_icon = '<svg class="wrbc-video__play-svg" viewBox="0 0 24 24" width="24" h
 				<noscript>
 					<a class="wrbc-video__nojs" href="<?php echo esc_url( $watch['url'] ); ?>"<?php echo '' !== $watch['name'] ? ' aria-label="' . esc_attr( $watch['name'] ) . '"' : ''; ?>>
 						<span class="wrbc-video__play-btn">
-							<?php echo $play_icon; // phpcs:ignore -- fixed markup ?>
+							<?php echo $play_icon; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup. ?>
 							<span class="wrbc-video__play-text"><?php echo esc_html( $watch['label'] ); ?></span>
 						</span>
 					</a>
 				</noscript>
 				<?php
 				if ( $e['third_party'] && 'cmp' === $e['consent'] ) {
-					echo wrbc_video_block_consent_box( $e['host'], $title ); // phpcs:ignore -- escaped inside
+					echo wrbc_video_block_consent_box( $e['host'], $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
 				}
 				?>
 			<?php endif; ?>
 		</div>
 		<?php if ( '' !== $cap ) : ?>
-			<figcaption class="wrbc-video__caption"><?php echo $cap; // phpcs:ignore ?></figcaption>
+			<figcaption class="wrbc-video__caption"><?php echo $cap; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() above. ?></figcaption>
 		<?php endif; ?>
 	</figure>
 
 	<?php if ( '' !== $ad_url ) : ?>
 		<?php // The same video with a narrator describing what's on screen (WCAG 1.2.5), named after it. ?>
 		<p class="wrbc-video__described">
-			<a <?php echo wrbc_link_attrs( $ad_url, $ad_tab ); // phpcs:ignore -- escaped inside ?>>
+			<a <?php echo wrbc_link_attrs( $ad_url, $ad_tab ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>>
 				<?php if ( '' !== $title ) : ?>
 					<span aria-hidden="true"><?php esc_html_e( 'Watch the audio-described version', 'werun-blocks-community' ); ?></span>
 					<span class="wrbc-sr-only">
@@ -228,7 +228,7 @@ $play_icon = '<svg class="wrbc-video__play-svg" viewBox="0 0 24 24" width="24" h
 				<?php else : ?>
 					<?php esc_html_e( 'Watch the audio-described version', 'werun-blocks-community' ); ?>
 				<?php endif; ?>
-				<?php echo wrbc_new_tab_note( $ad_tab ); // phpcs:ignore -- escaped inside ?>
+				<?php echo wrbc_new_tab_note( $ad_tab ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
 			</a>
 		</p>
 	<?php endif; ?>
@@ -250,7 +250,7 @@ $play_icon = '<svg class="wrbc-video__play-svg" viewBox="0 0 24 24" width="24" h
 					<?php esc_html_e( 'Transcript', 'werun-blocks-community' ); ?>
 				<?php endif; ?>
 			</summary>
-			<div class="wrbc-video__transcript-body"><?php echo wpautop( $trans ); // phpcs:ignore ?></div>
+			<div class="wrbc-video__transcript-body"><?php echo wpautop( $trans ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() above. ?></div>
 		</details>
 	<?php endif; ?>
 

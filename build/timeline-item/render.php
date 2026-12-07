@@ -274,17 +274,17 @@ if ( $get( 'reveal', true ) ) {
 	$extra['data-wrbc-reveal'] = '';
 }
 ?>
-<li <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore ?>>
+<li <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
 	<?php if ( $highlight ) : ?>
 		<?php // The highlight is shown by the marker's ring and the card's border: said in words too. ?>
 		<span class="wrbc-sr-only"><?php esc_html_e( 'Highlighted:', 'werun-blocks-community' ); ?> </span>
 	<?php endif; ?>
 	<?php if ( 'opposite' === $date_at && '' !== $date_html ) : ?>
-		<p class="wrbc-timeline-item__date wrbc-timeline-item__date--opposite"><?php echo $date_html; // phpcs:ignore -- escaped above ?></p>
+		<p class="wrbc-timeline-item__date wrbc-timeline-item__date--opposite"><?php echo $date_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?></p>
 	<?php endif; ?>
-	<div class="wrbc-timeline-item__axis"><?php echo $marker_html; // phpcs:ignore -- escaped above ?></div>
+	<div class="wrbc-timeline-item__axis"><?php echo $marker_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?></div>
 	<?php if ( '' !== $card ) : ?>
-		<div class="<?php echo esc_attr( $card_class ); ?>"<?php echo '' !== $card_style ? ' style="' . esc_attr( $card_style ) . '"' : ''; ?>><?php echo $card; // phpcs:ignore -- escaped above ?></div>
+		<div class="<?php echo esc_attr( $card_class ); ?>"<?php echo '' !== $card_style ? ' style="' . esc_attr( $card_style ) . '"' : ''; ?>><?php echo $card; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?></div>
 	<?php endif; ?>
 </li>
 <?php

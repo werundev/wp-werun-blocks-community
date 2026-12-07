@@ -126,11 +126,11 @@ if ( ! $has_stats && '' === $header_html ) {
 	return;
 }
 ?>
-<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore ?>>
-	<?php echo $header_html; // phpcs:ignore -- wrbc_section_header() output ?>
+<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
+	<?php echo $header_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_section_header() output. ?>
 	<?php if ( $has_stats ) : ?>
 		<div class="wrbc-stats__grid" role="list">
-			<?php echo $content; // phpcs:ignore -- rendered inner blocks ?>
+			<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered inner blocks. ?>
 		</div>
 	<?php endif; ?>
 </section>

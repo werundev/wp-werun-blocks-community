@@ -184,8 +184,8 @@ if ( ! $has_items && '' === $header_html ) {
 }
 $list = $has_items ? '<ol class="wrbc-timeline__list" role="list">' . $content . '</ol>' : '';
 ?>
-<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore ?>>
-	<?php echo $header_html; // phpcs:ignore -- wrbc_section_header() output ?>
+<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
+	<?php echo $header_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_section_header() output. ?>
 	<?php if ( $e['horizontal'] && $has_items ) : ?>
 		<?php
 		// A focusable, named group: the arrow keys scroll it without JS.
@@ -199,20 +199,20 @@ $list = $has_items ? '<ol class="wrbc-timeline__list" role="list">' . $content .
 			: __( 'Timeline, use the arrow keys to scroll', 'werun-blocks-community' );
 		?>
 		<div class="wrbc-timeline__viewport" id="<?php echo esc_attr( $uid ); ?>-track" data-wrbc-tl-track tabindex="0" role="group" aria-label="<?php echo esc_attr( $track_label ); ?>">
-			<?php echo $list; // phpcs:ignore -- rendered inner blocks ?>
+			<?php echo $list; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered inner blocks. ?>
 		</div>
 		<?php if ( $e['arrows'] ) : ?>
 			<div class="wrbc-timeline__nav" data-wrbc-tl-nav hidden>
 				<button type="button" class="wrbc-timeline__arrow" data-wrbc-tl-prev aria-controls="<?php echo esc_attr( $uid ); ?>-track" aria-label="<?php esc_attr_e( 'Scroll back', 'werun-blocks-community' ); ?>">
-					<?php echo wrbc_icon( 'chevron-left' ); // phpcs:ignore ?>
+					<?php echo wrbc_icon( 'chevron-left' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon() output. ?>
 				</button>
 				<button type="button" class="wrbc-timeline__arrow" data-wrbc-tl-next aria-controls="<?php echo esc_attr( $uid ); ?>-track" aria-label="<?php esc_attr_e( 'Scroll forward', 'werun-blocks-community' ); ?>">
-					<?php echo wrbc_icon( 'chevron-right' ); // phpcs:ignore ?>
+					<?php echo wrbc_icon( 'chevron-right' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon() output. ?>
 				</button>
 			</div>
 		<?php endif; ?>
 	<?php else : ?>
-		<?php echo $list; // phpcs:ignore -- rendered inner blocks ?>
+		<?php echo $list; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered inner blocks. ?>
 	<?php endif; ?>
 </section>
 <?php

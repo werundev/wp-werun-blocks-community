@@ -244,23 +244,23 @@ if ( ! function_exists( 'wrbc_testimonial_card' ) ) {
 		// slide (wrbc-carousel). The editor's cards sit in the track without the item.
 		?>
 <li class="wrbc-testimonials__item">
-<figure <?php echo $attrs; // phpcs:ignore ?>>
+<figure <?php echo $attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() output, or escaped the same way above. ?>>
 	<?php if ( $show_q || $show_r ) : ?>
 		<div class="wrbc-testi__top">
 			<?php if ( $show_q ) : ?>
-				<?php echo wrbc_icon( $ctx['quoteIcon'], array( 'class' => 'wrbc-testi__mark' ) ); // phpcs:ignore ?>
+				<?php echo wrbc_icon( $ctx['quoteIcon'], array( 'class' => 'wrbc-testi__mark' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon() output. ?>
 			<?php endif; ?>
 			<?php if ( $show_r ) : ?>
 				<?php /* translators: %d: rating out of 5 */ ?>
 				<span class="wrbc-testi__rating" role="img" aria-label="<?php echo esc_attr( sprintf( __( 'Rated %d out of 5', 'werun-blocks-community' ), $rating ) ); ?>">
 					<?php for ( $i = 1; $i <= 5; $i++ ) : ?>
-						<?php echo wrbc_icon( 'star', array( 'class' => 'wrbc-testi__star' . ( $i <= $rating ? ' is-on' : '' ) ) ); // phpcs:ignore ?>
+						<?php echo wrbc_icon( 'star', array( 'class' => 'wrbc-testi__star' . ( $i <= $rating ? ' is-on' : '' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon() output. ?>
 					<?php endfor; ?>
 				</span>
 			<?php endif; ?>
 		</div>
 	<?php endif; ?>
-	<blockquote class="wrbc-testi__quote"><p><?php echo wrbc_rich( $quote ); // phpcs:ignore ?></p></blockquote>
+	<blockquote class="wrbc-testi__quote"><p><?php echo wrbc_rich( $quote ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></p></blockquote>
 	<?php if ( $show_a || $show_n || $show_o ) : ?>
 	<figcaption class="wrbc-testi__author">
 		<?php if ( $show_a ) : ?>
@@ -273,12 +273,12 @@ if ( ! function_exists( 'wrbc_testimonial_card' ) ) {
 		<?php if ( $show_n || $show_o ) : ?>
 		<span class="wrbc-testi__meta">
 			<?php if ( $show_n ) : ?>
-				<cite class="wrbc-testi__name"><?php echo wrbc_rich( $name ); // phpcs:ignore ?></cite>
+				<cite class="wrbc-testi__name"><?php echo wrbc_rich( $name ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></cite>
 			<?php endif; ?>
 			<?php if ( $show_o ) : ?>
 				<?php // Name and role are two lines on screen; read aloud, a comma keeps them apart ("Ana Pérez, CEO"). ?>
 				<?php echo $show_n ? '<span class="wrbc-sr-only">' . esc_html_x( ',', 'spoken between a person\'s name and their role', 'werun-blocks-community' ) . ' </span>' : ''; ?>
-				<span class="wrbc-testi__role"><?php echo wrbc_rich( $role ); // phpcs:ignore ?></span>
+				<span class="wrbc-testi__role"><?php echo wrbc_rich( $role ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></span>
 			<?php endif; ?>
 		</span>
 		<?php endif; ?>

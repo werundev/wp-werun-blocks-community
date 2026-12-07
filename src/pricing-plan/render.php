@@ -135,48 +135,48 @@ $show_excl  = (bool) $get( 'showExcluded', true );
 // from screen readers so it isn't read twice.
 $featured_in_name = $featured && $has_name;
 ?>
-<div <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore ?>>
+<div <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
 	<div class="wrbc-plan__head">
 		<?php if ( $show_icon ) : ?>
-			<?php echo wrbc_icon_wrap( $a['icon'], 'square', 'wrbc-plan__icon' ); // phpcs:ignore ?>
+			<?php echo wrbc_icon_wrap( $a['icon'], 'square', 'wrbc-plan__icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon() output. ?>
 		<?php endif; ?>
 		<?php if ( $show_badge ) : ?>
-			<span class="wrbc-plan__badge"<?php echo $featured_in_name ? ' aria-hidden="true"' : ''; ?>><?php echo wrbc_rich( $a['badge'] ); // phpcs:ignore ?></span>
+			<span class="wrbc-plan__badge"<?php echo $featured_in_name ? ' aria-hidden="true"' : ''; ?>><?php echo wrbc_rich( $a['badge'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></span>
 		<?php elseif ( $featured && ! $has_name ) : ?>
 			<span class="wrbc-sr-only"><?php esc_html_e( 'Featured plan', 'werun-blocks-community' ); ?></span>
 		<?php endif; ?>
 	</div>
 	<?php if ( $has_name ) : ?>
 		<h<?php echo (int) $level; ?> class="wrbc-plan__name" id="<?php echo esc_attr( $uid ); ?>-name">
-			<?php echo wrbc_rich( $a['name'] ); // phpcs:ignore ?>
+			<?php echo wrbc_rich( $a['name'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?>
 			<?php if ( $featured_in_name ) : ?>
-				<span class="wrbc-sr-only">(<?php echo $show_badge ? wrbc_rich( $a['badge'] ) : esc_html__( 'Featured plan', 'werun-blocks-community' ); // phpcs:ignore ?>)</span>
+				<span class="wrbc-sr-only">(<?php echo $show_badge ? wrbc_rich( $a['badge'] ) : esc_html__( 'Featured plan', 'werun-blocks-community' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() or esc_html__(). ?>)</span>
 			<?php endif; ?>
 		</h<?php echo (int) $level; ?>>
 	<?php endif; ?>
 	<?php if ( $show_desc ) : ?>
-		<p class="wrbc-plan__desc"><?php echo wrbc_rich( $a['description'] ); // phpcs:ignore ?></p>
+		<p class="wrbc-plan__desc"><?php echo wrbc_rich( $a['description'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></p>
 	<?php endif; ?>
 
 	<p class="wrbc-plan__price">
 		<?php if ( $toggle || 'monthly' === $default ) : ?>
-			<span class="wrbc-plan__amount wrbc-plan__amount--monthly"><?php echo $price( $a['priceMonthly'], $a['periodMonthly'] ); // phpcs:ignore ?></span>
+			<span class="wrbc-plan__amount wrbc-plan__amount--monthly"><?php echo $price( $a['priceMonthly'], $a['periodMonthly'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the closure. ?></span>
 		<?php endif; ?>
 		<?php if ( $toggle || 'yearly' === $default ) : ?>
-			<span class="wrbc-plan__amount wrbc-plan__amount--yearly"><?php echo $price( $a['priceYearly'], $a['periodYearly'] ); // phpcs:ignore ?></span>
+			<span class="wrbc-plan__amount wrbc-plan__amount--yearly"><?php echo $price( $a['priceYearly'], $a['periodYearly'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the closure. ?></span>
 		<?php endif; ?>
 	</p>
 
 	<?php if ( $filled( $a['ctaLabel'] ) && '' !== $cta_url ) : ?>
-		<a class="<?php echo esc_attr( $btn_class ); ?> wrbc-btn--full wrbc-plan__cta" <?php echo wrbc_link_attrs( $cta_url, ! empty( $a['ctaNewTab'] ) ); // phpcs:ignore ?><?php echo $has_name ? ' aria-describedby="' . esc_attr( $uid ) . '-name"' : ''; ?>>
-			<?php echo wrbc_rich( $a['ctaLabel'] ); // phpcs:ignore ?><?php echo wrbc_new_tab_note( ! empty( $a['ctaNewTab'] ) ); // phpcs:ignore ?>
+		<a class="<?php echo esc_attr( $btn_class ); ?> wrbc-btn--full wrbc-plan__cta" <?php echo wrbc_link_attrs( $cta_url, ! empty( $a['ctaNewTab'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?><?php echo $has_name ? ' aria-describedby="' . esc_attr( $uid ) . '-name"' : ''; ?>>
+			<?php echo wrbc_rich( $a['ctaLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?><?php echo wrbc_new_tab_note( ! empty( $a['ctaNewTab'] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>
 		</a>
 	<?php elseif ( $filled( $a['ctaLabel'] ) ) : ?>
 		<?php // No URL (or a rejected one): the label with the button's look, not a link to nowhere. ?>
-		<span class="<?php echo esc_attr( $btn_class ); ?> wrbc-btn--full wrbc-plan__cta is-static"><?php echo wrbc_rich( $a['ctaLabel'] ); // phpcs:ignore ?></span>
+		<span class="<?php echo esc_attr( $btn_class ); ?> wrbc-btn--full wrbc-plan__cta is-static"><?php echo wrbc_rich( $a['ctaLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></span>
 	<?php endif; ?>
 	<?php if ( $show_note ) : ?>
-		<p class="wrbc-plan__note"><?php echo wrbc_rich( $a['note'] ); // phpcs:ignore ?></p>
+		<p class="wrbc-plan__note"><?php echo wrbc_rich( $a['note'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></p>
 	<?php endif; ?>
 
 	<?php
@@ -199,12 +199,12 @@ $featured_in_name = $featured && $has_name;
 			<?php foreach ( $lines as $line ) : ?>
 				<?php list( $included, $text ) = $line; ?>
 				<li class="wrbc-plan__feature <?php echo $included ? 'is-included' : 'is-excluded'; ?>">
-					<?php echo wrbc_icon( $included ? $get( 'includedIcon', array( 'name' => 'check' ) ) : $get( 'excludedIcon', array( 'name' => 'x' ) ) ); // phpcs:ignore ?>
+					<?php echo wrbc_icon( $included ? $get( 'includedIcon', array( 'name' => 'check' ) ) : $get( 'excludedIcon', array( 'name' => 'x' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon() output. ?>
 					<?php if ( ! $included ) : ?>
 						<?php // Said first, so the line isn't heard as included until its end. ?>
 						<span class="wrbc-sr-only"><?php esc_html_e( 'Not included:', 'werun-blocks-community' ); ?></span>
 					<?php endif; ?>
-					<span><?php echo $text; // phpcs:ignore ?></span>
+					<span><?php echo $text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() above. ?></span>
 				</li>
 			<?php endforeach; ?>
 		</ul>

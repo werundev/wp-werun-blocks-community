@@ -182,9 +182,9 @@ $controls = wrbc_carousel_controls(
 	)
 );
 ?>
-<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore ?>>
-	<?php echo wrbc_section_header( $a, $uid ); // phpcs:ignore ?>
-	<?php echo 'top' === $position ? $controls : ''; // phpcs:ignore -- escaped above ?>
+<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
+	<?php echo wrbc_section_header( $a, $uid ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>
+	<?php echo 'top' === $position ? $controls : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
 	<div class="wrbc-carousel__viewport"<?php echo wrbc_on( $a, 'reveal' ) ? ' data-wrbc-reveal' : ''; ?>>
 		<?php
 		// The track scrolls with the keyboard once focused (arrows, Home, End), so
@@ -196,7 +196,7 @@ $controls = wrbc_carousel_controls(
 			: '';
 		?>
 		<div class="wrbc-carousel__track" id="<?php echo esc_attr( $uid ); ?>-track" data-wrbc-track<?php echo $wrbc_track_a11y; // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above ?>>
-			<?php echo $content; // phpcs:ignore -- rendered inner blocks ?>
+			<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered inner blocks. ?>
 		</div>
 	</div>
 	<?php if ( $thumbs ) : ?>
@@ -229,12 +229,12 @@ $controls = wrbc_carousel_controls(
 					: sprintf( __( 'Go to slide %d', 'werun-blocks-community' ), $wrbc_i + 1 );
 				?>
 				<button type="button" class="wrbc-carousel__thumb" aria-controls="<?php echo esc_attr( $uid ); ?>-track" aria-label="<?php echo esc_attr( $wrbc_name ); ?>"<?php echo 0 === $wrbc_i ? ' aria-current="true"' : ''; ?>>
-					<?php echo '' !== $wrbc_img ? $wrbc_img : '<span class="wrbc-carousel__thumb-num" aria-hidden="true">' . (int) ( $wrbc_i + 1 ) . '</span>'; // phpcs:ignore -- escaped above ?>
+					<?php echo '' !== $wrbc_img ? $wrbc_img : '<span class="wrbc-carousel__thumb-num" aria-hidden="true">' . (int) ( $wrbc_i + 1 ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
 				</button>
 			<?php endforeach; ?>
 		</div>
 	<?php endif; ?>
-	<?php echo 'top' !== $position ? $controls : ''; // phpcs:ignore -- escaped above ?>
+	<?php echo 'top' !== $position ? $controls : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
 </section>
 <?php
 } )( $attributes, $content, $block );

@@ -240,7 +240,7 @@ $level   = max( 1, min( 3, (int) $a['headingLevel'] ) );
 		if ( '' !== $bg_img_url ) {
 			echo $bg_img_id > 0
 				? wp_get_attachment_image( $bg_img_id, 'full', false, array( 'class' => 'wrbc-hero__bg', 'alt' => '', 'loading' => 'eager', 'fetchpriority' => 'high', 'data-wrbc-backdrop' => 'image' ) )
-				: '<img class="wrbc-hero__bg" src="' . esc_url( $bg_img_url ) . '" alt="" loading="eager" fetchpriority="high" data-wrbc-backdrop="image">'; // phpcs:ignore
+				: '<img class="wrbc-hero__bg" src="' . esc_url( $bg_img_url ) . '" alt="" loading="eager" fetchpriority="high" data-wrbc-backdrop="image">';
 		}
 		?>
 		<?php if ( $has_video ) : ?>
@@ -269,27 +269,27 @@ $level   = max( 1, min( 3, (int) $a['headingLevel'] ) );
 	<?php endif; ?>
 	<div class="wrbc-hero__inner">
 		<?php if ( $has_content ) : ?>
-		<div class="wrbc-hero__content"<?php echo $reveal; // phpcs:ignore ?>>
+		<div class="wrbc-hero__content"<?php echo $reveal; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed string. ?>>
 			<?php if ( $eyebrow ) : ?>
 				<p class="wrbc-hero__eyebrow wrbc-hero__eyebrow--<?php echo esc_attr( 'plain' === $a['eyebrowStyle'] ? 'plain' : 'pill' ); ?> wrbc-anim-host">
-					<?php echo wrbc_icon( $a['eyebrowIcon'] ); // phpcs:ignore ?>
-					<span><?php echo wrbc_rich( $a['eyebrow'] ); // phpcs:ignore ?></span>
+					<?php echo wrbc_icon( $a['eyebrowIcon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon() output. ?>
+					<span><?php echo wrbc_rich( $a['eyebrow'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></span>
 				</p>
 			<?php endif; ?>
 
 			<?php if ( $has_head ) : ?>
-				<?php printf( '<h%1$d class="wrbc-hero__heading" id="%2$s-heading">%3$s</h%1$d>', (int) $level, esc_attr( $uid ), $heading ); // phpcs:ignore ?>
+				<?php printf( '<h%1$d class="wrbc-hero__heading" id="%2$s-heading">%3$s</h%1$d>', (int) $level, esc_attr( $uid ), $heading ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() above. ?>
 			<?php endif; ?>
 
 			<?php if ( $has_txt ) : ?>
-				<p class="wrbc-hero__text"><?php echo wrbc_rich( $a['text'] ); // phpcs:ignore ?></p>
+				<p class="wrbc-hero__text"><?php echo wrbc_rich( $a['text'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></p>
 			<?php endif; ?>
 
 			<?php if ( $points ) : ?>
 				<?php // role="list": Safari / VoiceOver drop the list semantics of a list without bullets. ?>
 				<ul class="wrbc-hero__points" role="list">
 					<?php foreach ( $points as $line ) : ?>
-						<li class="wrbc-hero__point"><?php echo wrbc_icon( $a['pointsIcon'] ); // phpcs:ignore ?><span><?php echo wrbc_rich( $line ); // phpcs:ignore ?></span></li>
+						<li class="wrbc-hero__point"><?php echo wrbc_icon( $a['pointsIcon'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon() output. ?><span><?php echo wrbc_rich( $line ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></span></li>
 					<?php endforeach; ?>
 				</ul>
 			<?php endif; ?>
@@ -311,8 +311,8 @@ $level   = max( 1, min( 3, (int) $a['headingLevel'] ) );
 				<dl class="wrbc-hero__stats">
 					<?php foreach ( $stats as $stat ) : ?>
 						<div class="wrbc-hero__stat">
-							<dt class="wrbc-hero__stat-label"><?php echo wrbc_rich( $stat[1] ); // phpcs:ignore ?></dt>
-							<dd class="wrbc-hero__stat-value"><?php echo wrbc_rich( $stat[0] ); // phpcs:ignore ?></dd>
+							<dt class="wrbc-hero__stat-label"><?php echo wrbc_rich( $stat[1] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></dt>
+							<dd class="wrbc-hero__stat-value"><?php echo wrbc_rich( $stat[0] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></dd>
 						</div>
 					<?php endforeach; ?>
 				</dl>
@@ -321,7 +321,7 @@ $level   = max( 1, min( 3, (int) $a['headingLevel'] ) );
 		<?php endif; ?>
 
 		<?php if ( $show_img ) : ?>
-			<figure class="wrbc-hero__media"<?php echo $reveal ? ' data-wrbc-reveal style="--wrbc-reveal-delay:.15s"' : ''; // phpcs:ignore ?>>
+			<figure class="wrbc-hero__media"<?php echo $reveal ? ' data-wrbc-reveal style="--wrbc-reveal-delay:.15s"' : ''; ?>>
 				<?php echo $img_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_get_attachment_image() or escaped parts. ?>
 			</figure>
 		<?php endif; ?>

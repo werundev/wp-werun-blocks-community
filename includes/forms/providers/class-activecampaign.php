@@ -40,8 +40,8 @@ final class ActiveCampaign extends Provider {
 	}
 
 	public function validate( array $args ): ?array {
-		$form    = self::match( $args['formId'] ?? '', '/^[1-9]\d{0,8}$/' );
-		$account = self::match( Integrations::get( 'forms.activecampaign' ), '/^[a-z0-9-]{2,63}$/' );
+		$form    = self::matching( $args['formId'] ?? '', '/^[1-9]\d{0,8}$/' );
+		$account = self::matching( Integrations::get( 'forms.activecampaign' ), '/^[a-z0-9-]{2,63}$/' );
 		return ( null === $form || null === $account ) ? null : array(
 			'form'    => (int) $form,
 			'account' => $account,

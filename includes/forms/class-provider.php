@@ -145,7 +145,7 @@ abstract class Provider implements Provider_Interface {
 	 * @param mixed  $value   Raw value.
 	 * @param string $pattern Regex.
 	 */
-	protected static function match( $value, string $pattern ): ?string {
+	protected static function matching( $value, string $pattern ): ?string {
 		$value = trim( wrbc_text( $value ) );
 		return ( '' !== $value && strlen( $value ) <= 300 && preg_match( $pattern, $value ) ) ? $value : null;
 	}

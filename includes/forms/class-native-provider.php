@@ -39,7 +39,7 @@ abstract class Native_Provider extends Provider {
 	abstract protected function shortcode( int $id ): string;
 
 	public function validate( array $args ): ?array {
-		$id = self::match( $args['formId'] ?? '', '/^[1-9]\d{0,9}$/' );
+		$id = self::matching( $args['formId'] ?? '', '/^[1-9]\d{0,9}$/' );
 		if ( null === $id || ! $this->is_available() || ! $this->exists( (int) $id ) ) {
 			return null;
 		}

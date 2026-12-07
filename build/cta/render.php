@@ -266,13 +266,13 @@ $button = static function ( $class, $label, $icon_before, $icon_after, $url, $ne
 			<?php if ( $eyebrow || $has_title || $text ) : ?>
 				<div class="wrbc-cta__copy">
 					<?php if ( $eyebrow ) : ?>
-						<p class="wrbc-cta__eyebrow wrbc-anim-host"><?php echo wrbc_icon( $a['eyebrowIcon'] ?? array() ); // phpcs:ignore ?><span><?php echo wrbc_rich( $a['eyebrow'] ); // phpcs:ignore ?></span></p>
+						<p class="wrbc-cta__eyebrow wrbc-anim-host"><?php echo wrbc_icon( $a['eyebrowIcon'] ?? array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon() output. ?><span><?php echo wrbc_rich( $a['eyebrow'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></span></p>
 					<?php endif; ?>
 					<?php if ( $has_title ) : ?>
-						<?php printf( '<h%1$d class="wrbc-cta__title" id="%2$s-title">%3$s</h%1$d>', (int) $level, esc_attr( $uid ), $title ); // phpcs:ignore ?>
+						<?php printf( '<h%1$d class="wrbc-cta__title" id="%2$s-title">%3$s</h%1$d>', (int) $level, esc_attr( $uid ), $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() above. ?>
 					<?php endif; ?>
 					<?php if ( $text ) : ?>
-						<p class="wrbc-cta__text"><?php echo wrbc_rich( $a['text'] ); // phpcs:ignore ?></p>
+						<p class="wrbc-cta__text"><?php echo wrbc_rich( $a['text'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></p>
 					<?php endif; ?>
 				</div>
 			<?php endif; ?>

@@ -57,9 +57,9 @@ final class Mailchimp extends Provider {
 			return null;
 		}
 		parse_str( $p['query'], $q );
-		$u   = self::match( $q['u'] ?? '', '/^[0-9a-f]{10,40}$/' );
-		$id  = self::match( $q['id'] ?? '', '/^[0-9a-f]{6,16}$/' );
-		$fid = self::match( $q['f_id'] ?? '', '/^[0-9a-f]{6,16}$/' );
+		$u   = self::matching( $q['u'] ?? '', '/^[0-9a-f]{10,40}$/' );
+		$id  = self::matching( $q['id'] ?? '', '/^[0-9a-f]{6,16}$/' );
+		$fid = self::matching( $q['f_id'] ?? '', '/^[0-9a-f]{6,16}$/' );
 		if ( null === $u || null === $id || ! preg_match( '/^[a-z0-9-]{1,63}(\.us\d{1,3})?\.list-manage\.com$/', $p['host'] ) ) {
 			return null;
 		}

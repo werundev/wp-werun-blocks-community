@@ -165,13 +165,13 @@ $extra = array(
 );
 $attrs = get_block_wrapper_attributes( $extra );
 ?>
-<div <?php echo $attrs; // phpcs:ignore ?> data-wrbc-slide>
-	<?php echo $bg; // phpcs:ignore -- built above, escaped ?>
+<div <?php echo $attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_block_wrapper_attributes() output. ?> data-wrbc-slide>
+	<?php echo $bg; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built above, escaped. ?>
 	<?php if ( $overlay ) : ?>
 		<span class="wrbc-slide__overlay" aria-hidden="true" data-wrbc-backdrop="overlay"></span>
 	<?php endif; ?>
 	<div class="wrbc-slide__content">
-		<?php echo $content; // phpcs:ignore -- rendered inner blocks ?>
+		<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered inner blocks. ?>
 	</div>
 </div>
 <?php

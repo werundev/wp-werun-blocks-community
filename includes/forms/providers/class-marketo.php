@@ -52,9 +52,9 @@ final class Marketo extends Provider {
 	}
 
 	public function validate( array $args ): ?array {
-		$form     = self::match( $args['formId'] ?? '', '/^[1-9]\d{0,8}$/' );
-		$base     = self::match( Integrations::get( 'forms.marketo_base' ), '#^(app-[a-z0-9]+\.marketo\.com|[a-z0-9.-]+\.[a-z]{2,})$#' );
-		$munchkin = self::match( Integrations::get( 'forms.marketo_munchkin' ), '/^\d{3}-[A-Z]{3}-\d{3}$/' );
+		$form     = self::matching( $args['formId'] ?? '', '/^[1-9]\d{0,8}$/' );
+		$base     = self::matching( Integrations::get( 'forms.marketo_base' ), '#^(app-[a-z0-9]+\.marketo\.com|[a-z0-9.-]+\.[a-z]{2,})$#' );
+		$munchkin = self::matching( Integrations::get( 'forms.marketo_munchkin' ), '/^\d{3}-[A-Z]{3}-\d{3}$/' );
 		return ( null === $form || null === $base || null === $munchkin ) ? null : array(
 			'form'     => (int) $form,
 			'base'     => $base,

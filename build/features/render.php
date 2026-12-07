@@ -89,11 +89,11 @@ if ( '' === trim( $content ) && '' === $header ) {
 	return; // No cards and no header: no empty section.
 }
 ?>
-<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore ?>>
-	<?php echo $header; // phpcs:ignore -- escaped by wrbc_section_header() ?>
+<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
+	<?php echo $header; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by wrbc_section_header(). ?>
 	<?php if ( '' !== trim( $content ) ) : ?>
 		<div class="wrbc-features__grid" role="list">
-			<?php echo $content; // phpcs:ignore -- rendered inner blocks ?>
+			<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered inner blocks. ?>
 		</div>
 	<?php endif; ?>
 </section>

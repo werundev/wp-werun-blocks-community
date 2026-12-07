@@ -73,8 +73,8 @@ final class HubSpot extends Provider {
 
 	public function validate( array $args ): ?array {
 		$extra  = is_array( $args['extra'] ?? null ) ? $args['extra'] : array();
-		$form   = self::match( $args['formId'] ?? '', self::GUID );
-		$portal = self::match( $extra['portal'] ?? '', '/^\d{3,12}$/' ) ?? self::match( Integrations::get( 'forms.hubspot_portal' ), '/^\d{3,12}$/' );
+		$form   = self::matching( $args['formId'] ?? '', self::GUID );
+		$portal = self::matching( $extra['portal'] ?? '', '/^\d{3,12}$/' ) ?? self::matching( Integrations::get( 'forms.hubspot_portal' ), '/^\d{3,12}$/' );
 		if ( null === $form || null === $portal ) {
 			return null;
 		}
@@ -143,7 +143,7 @@ final class HubSpot extends Provider {
 			$code = is_wp_error( $response ) ? 0 : (int) wp_remote_retrieve_response_code( $response );
 			$body = 200 === $code ? json_decode( (string) wp_remote_retrieve_body( $response ), true ) : null;
 			foreach ( ( is_array( $body ) && is_array( $body['results'] ?? null ) ) ? $body['results'] : array() as $row ) {
-				$id = self::match( $row['id'] ?? '', self::GUID );
+				$id = self::matching( $row['id'] ?? '', self::GUID );
 				if ( null !== $id ) {
 					$out[] = array(
 						'id'    => strtolower( $id ),

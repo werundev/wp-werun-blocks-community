@@ -252,15 +252,15 @@ if ( $tools ) {
 	);
 }
 ?>
-<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore ?>>
-	<?php echo wrbc_section_header( $a, $uid ); // phpcs:ignore ?>
+<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
+	<?php echo wrbc_section_header( $a, $uid ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>
 
 	<?php if ( $tools ) : ?>
 		<div class="wrbc-accordion__tools">
 			<?php if ( $search ) : ?>
 				<div class="wrbc-accordion__search">
 					<label class="wrbc-sr-only" for="<?php echo esc_attr( $uid ); ?>-search"><?php echo esc_html( $search_label ); ?></label>
-					<?php echo wrbc_icon( 'search', array( 'class' => 'wrbc-accordion__search-icon' ) ); // phpcs:ignore ?>
+					<?php echo wrbc_icon( 'search', array( 'class' => 'wrbc-accordion__search-icon' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon() output. ?>
 					<input type="search" id="<?php echo esc_attr( $uid ); ?>-search" class="wrbc-accordion__input" placeholder="<?php echo esc_attr( wrbc_text( $a['searchPlaceholder'] ?? '' ) ); ?>" autocomplete="off" data-wrbc-acc-search>
 				</div>
 			<?php endif; ?>
@@ -274,7 +274,7 @@ if ( $tools ) {
 	<?php endif; ?>
 
 	<div class="wrbc-accordion__list<?php echo $split ? ' wrbc-accordion__list--split' : ''; ?>">
-		<?php echo $content; // phpcs:ignore -- rendered inner blocks ?>
+		<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered inner blocks. ?>
 	</div>
 	<?php if ( $search ) : ?>
 		<p class="wrbc-accordion__empty" hidden data-wrbc-acc-empty><?php echo esc_html( $no_results ); ?></p>

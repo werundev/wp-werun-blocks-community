@@ -61,7 +61,7 @@ final class Jotform extends Provider {
 	}
 
 	public function validate( array $args ): ?array {
-		$id = self::match( $args['formId'] ?? '', '/^\d{8,20}$/' );
+		$id = self::matching( $args['formId'] ?? '', '/^\d{8,20}$/' );
 		if ( null === $id ) {
 			return null;
 		}

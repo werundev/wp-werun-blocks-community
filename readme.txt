@@ -4,7 +4,7 @@ Tags: blocks, accessibility, gdpr, jobs, query
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -144,6 +144,11 @@ Run `npm ci` and `npm run build`. The source is in `src/`; the release zip alrea
 8. The Integrations screen: maps, privacy, forms, job boards and gated downloads in one place.
 
 == Changelog ==
+
+= 1.2.1 =
+* Maintenance release: nothing changes in how the blocks look or work.
+* Every line that prints markup escaped earlier in the code now names the code check it answers and says where the escaping happens, so automated security scans can tell those lines apart from unescaped output.
+* A helper of the form providers has a new name, so PHP compatibility checks no longer read it as PHP 8 code. The plugin still runs on PHP 7.4 or later.
 
 = 1.2.0 =
 * The Integrations screen follows werun.dev's newest look: a softer light ground, white cards with a fine border and a soft shadow, rounded corners, a light header with a pastel wash, and tags on a soft colour with a dot.

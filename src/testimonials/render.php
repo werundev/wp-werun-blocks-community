@@ -133,9 +133,9 @@ $controls = $carousel && $wrbc_track
 	)
 	: '';
 ?>
-<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore ?>>
-	<?php echo wrbc_section_header( $a, $uid ); // phpcs:ignore ?>
-	<?php echo 'top' === $a['controlsPosition'] ? $controls : ''; // phpcs:ignore ?>
+<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
+	<?php echo wrbc_section_header( $a, $uid ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>
+	<?php echo 'top' === $a['controlsPosition'] ? $controls : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in wrbc_carousel_controls(). ?>
 	<?php if ( ! $wrbc_track ) : // Same whitespace as 1.x around the viewport. ?><p class="wrbc-testimonials__empty"><?php echo esc_html( $wrbc_empty ); ?></p>
 <?php else : ?><div class="wrbc-testimonials__viewport">
 		<?php
@@ -145,11 +145,11 @@ $controls = $carousel && $wrbc_track
 		// when every slide has a link or button of its own).
 		?>
 		<ul class="wrbc-testimonials__track<?php echo $carousel ? ' wrbc-carousel__track' : ''; ?>" id="<?php echo esc_attr( $uid ); ?>-track" role="list"<?php echo $carousel ? ' data-wrbc-track tabindex="0" aria-label="' . esc_attr__( 'Testimonials, use the arrow keys to move', 'werun-blocks-community' ) . '"' : ''; ?>>
-			<?php echo $content; // phpcs:ignore -- rendered inner blocks, or the query's cards (escaped in card.php) ?>
+			<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered inner blocks, or the query's cards (escaped in card.php). ?>
 		</ul>
 	</div>
 <?php endif; ?>
-	<?php echo 'top' !== $a['controlsPosition'] ? $controls : ''; // phpcs:ignore ?>
+	<?php echo 'top' !== $a['controlsPosition'] ? $controls : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in wrbc_carousel_controls(). ?>
 </section>
 <?php
 } )( $attributes, $content, $block );

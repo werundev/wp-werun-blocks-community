@@ -112,9 +112,9 @@ if ( $built['token'] ) {
 	);
 }
 ?>
-<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore ?>>
-	<?php echo wrbc_section_header( $a, $uid ); // phpcs:ignore ?>
-	<?php echo $built['html']; // phpcs:ignore -- escaped by Renderer ?>
+<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
+	<?php echo wrbc_section_header( $a, $uid ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>
+	<?php echo $built['html']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by Renderer. ?>
 </section>
 <?php
 } )( $attributes, $content, $block );

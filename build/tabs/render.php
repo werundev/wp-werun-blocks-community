@@ -144,10 +144,10 @@ $default = is_array( $a['tabIcon'] ?? null ) ? $a['tabIcon'] : array( 'name' => 
 // A <section>: with its title printed (aria-labelledby above) it is a
 // region named by it; without one it's a plain element, no landmark.
 ?>
-<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore ?>>
+<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
 	<?php
 	if ( wrbc_on( $a, 'showHeader', false ) ) {
-		echo wrbc_section_header( $a, $uid ); // phpcs:ignore -- built from escaped parts
+		echo wrbc_section_header( $a, $uid ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from escaped parts.
 	}
 	?>
 	<div class="wrbc-tabs__body" data-wrbc-tabs="<?php echo esc_attr( wp_json_encode( $options ) ); ?>"<?php echo wrbc_on( $a, 'reveal', true ) ? ' data-wrbc-reveal' : ''; ?>>
@@ -166,15 +166,15 @@ $default = is_array( $a['tabIcon'] ?? null ) ? $a['tabIcon'] : array( 'name' => 
 					esc_attr( $panel_id ),
 					0 === $i ? 'true' : 'false',
 					0 === $i ? '0' : '-1',
-					$icon, // phpcs:ignore -- wrbc_icon() output
-					$labels[ $i ], // phpcs:ignore -- wrbc_rich() / esc_html()
+					$icon, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon() output.
+					$labels[ $i ], // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() / esc_html().
 					(int) $i
 				);
 			}
 			?>
 		</div>
 		<div class="wrbc-tabs__panels">
-			<?php echo $content; // phpcs:ignore -- rendered panels ?>
+			<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered panels. ?>
 		</div>
 	</div>
 </section>

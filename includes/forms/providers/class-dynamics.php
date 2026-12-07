@@ -66,8 +66,8 @@ final class Dynamics extends Provider {
 	}
 
 	public function validate( array $args ): ?array {
-		$form = self::match( $args['formId'] ?? '', self::GUID );
-		$org  = self::match( Integrations::get( 'forms.dynamics_org' ), self::GUID );
+		$form = self::matching( $args['formId'] ?? '', self::GUID );
+		$org  = self::matching( Integrations::get( 'forms.dynamics_org' ), self::GUID );
 		return ( null === $form || null === $org ) ? null : array(
 			'form'   => strtolower( $form ),
 			'org'    => strtolower( $org ),

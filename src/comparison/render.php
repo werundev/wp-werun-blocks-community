@@ -569,8 +569,8 @@ $tip_html = static function ( $label, $desc_id ) {
 		. '</button>';
 };
 ?>
-<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore -- escaped by core ?>>
-	<?php echo wrbc_section_header( $a, $uid ); // phpcs:ignore -- escaped in the helper ?>
+<section <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
+	<?php echo wrbc_section_header( $a, $uid ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>
 
 	<?php if ( $toggle ) : ?>
 		<div class="wrbc-comparison__switch-wrap<?php echo 'center' === ( $a['headerAlign'] ?? '' ) ? ' is-center' : ''; ?>">
@@ -604,7 +604,7 @@ $tip_html = static function ( $label, $desc_id ) {
 		<p class="wrbc-sr-only" aria-live="polite" data-wrbc-comparison-status data-monthly="<?php esc_attr_e( 'Showing monthly prices', 'werun-blocks-community' ); ?>" data-yearly="<?php esc_attr_e( 'Showing yearly prices', 'werun-blocks-community' ); ?>"></p>
 	<?php endif; ?>
 
-	<div class="wrbc-comparison__body" id="<?php echo esc_attr( $uid ); ?>-body"<?php echo $reveal; // phpcs:ignore -- fixed string ?>>
+	<div class="wrbc-comparison__body" id="<?php echo esc_attr( $uid ); ?>-body"<?php echo $reveal; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed string. ?>>
 		<?php
 		// The scroll box of the scrolling phone layout is a focusable group
 		// named by the caption, so keyboard users can scroll it (columns
@@ -615,19 +615,19 @@ $tip_html = static function ( $label, $desc_id ) {
 			? ' role="group" tabindex="0" aria-labelledby="' . esc_attr( $uid ) . '-caption" data-wrbc-scroll'
 			: '';
 		?>
-		<div class="wrbc-comparison__scroll"<?php echo $scroll_attrs; // phpcs:ignore -- escaped above ?>>
+		<div class="wrbc-comparison__scroll"<?php echo $scroll_attrs; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>>
 			<table class="wrbc-comparison__table">
-				<caption id="<?php echo esc_attr( $uid ); ?>-caption" class="wrbc-comparison__caption<?php echo wrbc_on( $a, 'showCaption', false ) ? '' : ' wrbc-sr-only'; ?>"><?php echo $caption; // phpcs:ignore -- wp_kses_post / esc_html ?></caption>
+				<caption id="<?php echo esc_attr( $uid ); ?>-caption" class="wrbc-comparison__caption<?php echo wrbc_on( $a, 'showCaption', false ) ? '' : ' wrbc-sr-only'; ?>"><?php echo $caption; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post / esc_html. ?></caption>
 				<colgroup>
 					<col class="wrbc-comparison__col-label">
 					<?php foreach ( $plans as $plan ) : ?>
 						<col class="wrbc-comparison__col-plan<?php echo $featured === $plan['index'] + 1 ? ' is-featured' : ''; ?>">
 					<?php endforeach; ?>
 				</colgroup>
-				<thead<?php echo $head_class ? ' class="' . esc_attr( $head_class ) . '"' : ''; ?><?php echo $head_style; // phpcs:ignore -- escaped in $part ?>>
+				<thead<?php echo $head_class ? ' class="' . esc_attr( $head_class ) . '"' : ''; ?><?php echo $head_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $part. ?>>
 					<tr>
 						<?php if ( $wrbc_cmp_filled( $a['cornerLabel'] ?? '' ) ) : ?>
-							<th scope="col" class="wrbc-comparison__corner"><?php echo wrbc_rich( $a['cornerLabel'] ); // phpcs:ignore ?></th>
+							<th scope="col" class="wrbc-comparison__corner"><?php echo wrbc_rich( $a['cornerLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></th>
 						<?php else : ?>
 							<td class="wrbc-comparison__corner"></td>
 						<?php endif; ?>
@@ -645,15 +645,15 @@ $tip_html = static function ( $label, $desc_id ) {
 							// The featured column's header: its own background, in the header row.
 							list( $cell_class, $cell_style ) = $is_featured ? $featured_part( 'head' ) : array( '', '' );
 							?>
-							<th scope="col" id="<?php echo esc_attr( $uid . '-plan-p' . $plan['index'] ); ?>" class="wrbc-comparison__plan<?php echo $is_featured ? ' is-featured' : ''; ?><?php echo $cell_class ? ' ' . esc_attr( $cell_class ) : ''; ?>"<?php echo $head_abbr . $cell_style; // phpcs:ignore -- escaped above and in $part ?>>
+							<th scope="col" id="<?php echo esc_attr( $uid . '-plan-p' . $plan['index'] ); ?>" class="wrbc-comparison__plan<?php echo $is_featured ? ' is-featured' : ''; ?><?php echo $cell_class ? ' ' . esc_attr( $cell_class ) : ''; ?>"<?php echo $head_abbr . $cell_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above and in $part. ?>>
 								<?php if ( $has_badge ) : ?>
-									<span class="wrbc-comparison__badge"><?php echo wrbc_rich( $plan['badge'] ); // phpcs:ignore ?></span>
+									<span class="wrbc-comparison__badge"><?php echo wrbc_rich( $plan['badge'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></span>
 								<?php endif; ?>
-								<span class="wrbc-comparison__name" id="<?php echo esc_attr( $uid . '-head-p' . $plan['index'] ); ?>"><?php echo $name_html; // phpcs:ignore -- escaped above ?>
-									<?php echo $is_featured && ! $has_badge ? $featured_note : ''; // phpcs:ignore -- fixed markup ?>
+								<span class="wrbc-comparison__name" id="<?php echo esc_attr( $uid . '-head-p' . $plan['index'] ); ?>"><?php echo $name_html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>
+									<?php echo $is_featured && ! $has_badge ? $featured_note : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup. ?>
 								</span>
 								<?php if ( $on_top && $details ) : ?>
-									<div class="wrbc-comparison__details"><?php echo $details_html( $plan, 'head' ); // phpcs:ignore -- escaped in the closure ?></div>
+									<div class="wrbc-comparison__details"><?php echo $details_html( $plan, 'head' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the closure. ?></div>
 								<?php endif; ?>
 							</th>
 						<?php endforeach; ?>
@@ -676,7 +676,7 @@ $tip_html = static function ( $label, $desc_id ) {
 						if ( $open ) {
 							echo '</tbody>';
 						}
-						echo '<tbody' . ( $table_class ? ' class="' . esc_attr( $table_class ) . '"' : '' ) . $table_style . '>'; // phpcs:ignore -- escaped in $part
+						echo '<tbody' . ( $table_class ? ' class="' . esc_attr( $table_class ) . '"' : '' ) . $table_style . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $part.
 						$open     = true;
 						$alt      = false;
 						$group_id = '';
@@ -688,7 +688,7 @@ $tip_html = static function ( $label, $desc_id ) {
 						$group_id = $uid . '-group-' . ( ++$groups );
 						?>
 						<tr class="wrbc-comparison__group">
-							<th scope="rowgroup" colspan="<?php echo (int) $cols; ?>" id="<?php echo esc_attr( $group_id ); ?>"><span class="wrbc-comparison__group-label"><?php echo wrbc_rich( $row['label'] ); // phpcs:ignore ?></span></th>
+							<th scope="rowgroup" colspan="<?php echo (int) $cols; ?>" id="<?php echo esc_attr( $group_id ); ?>"><span class="wrbc-comparison__group-label"><?php echo wrbc_rich( $row['label'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></span></th>
 						</tr>
 						<?php
 						continue;
@@ -702,24 +702,24 @@ $tip_html = static function ( $label, $desc_id ) {
 					$has_desc  = $wrbc_cmp_filled( $row['description'] );
 					$desc_id   = $uid . '-d' . $index;
 					?>
-					<tr class="<?php echo esc_attr( $row_class ); ?>"<?php echo $is_alt ? $alt_style : ''; // phpcs:ignore -- escaped in $part ?>>
+					<tr class="<?php echo esc_attr( $row_class ); ?>"<?php echo $is_alt ? $alt_style : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $part. ?>>
 						<?php
 						// The row header is repeated on every cell too: abbr is the bare
 						// name, without the info button and the description.
 						$row_abbr = $has_desc && $wrbc_cmp_filled( $row['label'] ) ? ' abbr="' . esc_attr( trim( wp_strip_all_tags( $row['label'] ) ) ) . '"' : '';
 						?>
-						<th scope="row" id="<?php echo esc_attr( $uid . '-row-' . $index ); ?>" class="wrbc-comparison__label"<?php echo $row_abbr; // phpcs:ignore -- escaped above ?>>
+						<th scope="row" id="<?php echo esc_attr( $uid . '-row-' . $index ); ?>" class="wrbc-comparison__label"<?php echo $row_abbr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above. ?>>
 							<span class="wrbc-comparison__label-row">
-								<span class="wrbc-comparison__label-text"><?php echo wrbc_rich( $row['label'] ); // phpcs:ignore ?></span>
-								<?php echo $has_desc && $desc_toggle ? $tip_html( $row['label'], $desc_id ) : ''; // phpcs:ignore -- escaped in the closure ?>
+								<span class="wrbc-comparison__label-text"><?php echo wrbc_rich( $row['label'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></span>
+								<?php echo $has_desc && $desc_toggle ? $tip_html( $row['label'], $desc_id ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the closure. ?>
 							</span>
 							<?php if ( $has_desc ) : ?>
-								<span class="wrbc-comparison__desc" id="<?php echo esc_attr( $desc_id ); ?>"<?php echo $desc_toggle ? ' data-wrbc-tip' : ''; ?>><?php echo wrbc_rich( $row['description'] ); // phpcs:ignore ?></span>
+								<span class="wrbc-comparison__desc" id="<?php echo esc_attr( $desc_id ); ?>"<?php echo $desc_toggle ? ' data-wrbc-tip' : ''; ?>><?php echo wrbc_rich( $row['description'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></span>
 							<?php endif; ?>
 						</th>
 						<?php foreach ( $row['cells'] as $i => $cell ) : ?>
 							<?php $is_feat_cell = $featured === $i + 1; ?>
-							<td headers="<?php echo esc_attr( trim( $uid . '-plan-p' . $i . ' ' . $uid . '-row-' . $index . ' ' . $group_id ) ); ?>" class="wrbc-comparison__cell<?php echo $cell['type'] ? ' is-' . esc_attr( $cell['type'] ) : ''; ?><?php echo $is_feat_cell ? ' is-featured' . ( $cell_class ? ' ' . esc_attr( $cell_class ) : '' ) : ''; ?>"<?php echo $is_feat_cell ? $cell_style : ''; // phpcs:ignore -- escaped in $part ?>><?php echo $cell_html( $cell ); // phpcs:ignore -- escaped in the closure ?></td>
+							<td headers="<?php echo esc_attr( trim( $uid . '-plan-p' . $i . ' ' . $uid . '-row-' . $index . ' ' . $group_id ) ); ?>" class="wrbc-comparison__cell<?php echo $cell['type'] ? ' is-' . esc_attr( $cell['type'] ) : ''; ?><?php echo $is_feat_cell ? ' is-featured' . ( $cell_class ? ' ' . esc_attr( $cell_class ) : '' ) : ''; ?>"<?php echo $is_feat_cell ? $cell_style : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $part. ?>><?php echo $cell_html( $cell ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the closure. ?></td>
 						<?php endforeach; ?>
 					</tr>
 				<?php endforeach; ?>
@@ -729,14 +729,14 @@ $tip_html = static function ( $label, $desc_id ) {
 				}
 				?>
 				<?php if ( $foot && $details ) : ?>
-					<tfoot<?php echo $table_class ? ' class="' . esc_attr( $table_class ) . '"' : ''; ?><?php echo $table_style; // phpcs:ignore -- escaped in $part ?>>
+					<tfoot<?php echo $table_class ? ' class="' . esc_attr( $table_class ) . '"' : ''; ?><?php echo $table_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $part. ?>>
 						<tr>
 							<th scope="row" id="<?php echo esc_attr( $uid ); ?>-price" class="wrbc-comparison__corner"><span class="wrbc-sr-only"><?php echo $show_prices ? esc_html__( 'Price', 'werun-blocks-community' ) : esc_html__( 'Choose a plan', 'werun-blocks-community' ); ?></span></th>
 							<?php list( $cell_class, $cell_style ) = $featured ? $featured_part( 'plain' ) : array( '', '' ); ?>
 							<?php foreach ( $plans as $plan ) : ?>
 								<?php $is_feat_cell = $featured === $plan['index'] + 1; ?>
-								<td headers="<?php echo esc_attr( $uid . '-plan-p' . $plan['index'] . ' ' . $uid . '-price' ); ?>" class="wrbc-comparison__cell wrbc-comparison__foot<?php echo $is_feat_cell ? ' is-featured' . ( $cell_class ? ' ' . esc_attr( $cell_class ) : '' ) : ''; ?>"<?php echo $is_feat_cell ? $cell_style : ''; // phpcs:ignore -- escaped in $part ?>>
-									<?php echo $details_html( $plan, 'foot' ); // phpcs:ignore -- escaped in the closure ?>
+								<td headers="<?php echo esc_attr( $uid . '-plan-p' . $plan['index'] . ' ' . $uid . '-price' ); ?>" class="wrbc-comparison__cell wrbc-comparison__foot<?php echo $is_feat_cell ? ' is-featured' . ( $cell_class ? ' ' . esc_attr( $cell_class ) : '' ) : ''; ?>"<?php echo $is_feat_cell ? $cell_style : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $part. ?>>
+									<?php echo $details_html( $plan, 'foot' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the closure. ?>
 								</td>
 							<?php endforeach; ?>
 						</tr>
@@ -752,7 +752,7 @@ $tip_html = static function ( $label, $desc_id ) {
 			$group_level = min( 6, $card_level + 1 );
 			if ( wrbc_on( $a, 'showCaption', false ) ) :
 				?>
-				<p class="wrbc-comparison__cards-caption"><?php echo $caption; // phpcs:ignore -- wp_kses_post / esc_html ?></p>
+				<p class="wrbc-comparison__cards-caption"><?php echo $caption; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post / esc_html. ?></p>
 			<?php endif; ?>
 			<?php // Each card paints the table's background (the list itself paints nothing). ?>
 			<div class="wrbc-comparison__cards" role="list" aria-labelledby="<?php echo esc_attr( $uid ); ?>-caption">
@@ -763,16 +763,16 @@ $tip_html = static function ( $label, $desc_id ) {
 					$named       = $wrbc_cmp_filled( $plan['name'] );
 					list( $cell_class, $cell_style ) = $is_featured ? $featured_part( 'card' ) : array( $table_class, $table_style );
 					?>
-					<div class="wrbc-comparison__card<?php echo $is_featured ? ' is-featured' : ''; ?><?php echo $cell_class ? ' ' . esc_attr( $cell_class ) : ''; ?>" role="listitem"<?php echo $cell_style; // phpcs:ignore -- escaped in $part ?>>
+					<div class="wrbc-comparison__card<?php echo $is_featured ? ' is-featured' : ''; ?><?php echo $cell_class ? ' ' . esc_attr( $cell_class ) : ''; ?>" role="listitem"<?php echo $cell_style; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in $part. ?>>
 						<?php // Every card has its heading: "Plan N", visually hidden, without a name. ?>
-						<h<?php echo (int) $card_level; ?> class="wrbc-comparison__card-name<?php echo $named ? '' : ' wrbc-sr-only'; ?>" id="<?php echo esc_attr( $uid . '-card-p' . $plan['index'] ); ?>"><?php echo $named ? wrbc_rich( $plan['name'] ) : esc_html( $plain_name( $plan ) ); // phpcs:ignore -- escaped ?>
-							<?php echo $is_featured && ! $has_badge ? $featured_note : ''; // phpcs:ignore -- fixed markup ?>
+						<h<?php echo (int) $card_level; ?> class="wrbc-comparison__card-name<?php echo $named ? '' : ' wrbc-sr-only'; ?>" id="<?php echo esc_attr( $uid . '-card-p' . $plan['index'] ); ?>"><?php echo $named ? wrbc_rich( $plan['name'] ) : esc_html( $plain_name( $plan ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped. ?>
+							<?php echo $is_featured && ! $has_badge ? $featured_note : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed markup. ?>
 						</h<?php echo (int) $card_level; ?>>
 						<?php // After the heading, so moving by headings doesn't skip it; drawn above it (style.scss). ?>
 						<?php if ( $has_badge ) : ?>
-							<span class="wrbc-comparison__badge"><?php echo wrbc_rich( $plan['badge'] ); // phpcs:ignore ?></span>
+							<span class="wrbc-comparison__badge"><?php echo wrbc_rich( $plan['badge'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></span>
 						<?php endif; ?>
-						<?php echo $details_html( $plan, 'card' ); // phpcs:ignore -- escaped in the closure ?>
+						<?php echo $details_html( $plan, 'card' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the closure. ?>
 						<?php
 						$list_open = false;
 						// A group heading is printed with the first line under it: no empty
@@ -795,7 +795,7 @@ $tip_html = static function ( $label, $desc_id ) {
 								continue;
 							}
 							if ( '' !== $pending ) {
-								printf( '<h%1$d class="wrbc-comparison__card-group">%2$s</h%1$d>', (int) $group_level, $pending ); // phpcs:ignore -- wp_kses_post
+								printf( '<h%1$d class="wrbc-comparison__card-group">%2$s</h%1$d>', (int) $group_level, $pending ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses_post.
 								$pending = '';
 							}
 							if ( ! $list_open ) {
@@ -807,19 +807,19 @@ $tip_html = static function ( $label, $desc_id ) {
 							?>
 							<li class="wrbc-comparison__card-item is-<?php echo esc_attr( $cell['type'] ); ?>">
 								<?php if ( 'text' !== $cell['type'] ) : ?>
-									<?php echo wrbc_icon( $icons[ $cell['type'] ], array( 'class' => 'wrbc-comparison__icon' ) ); // phpcs:ignore ?>
+									<?php echo wrbc_icon( $icons[ $cell['type'] ], array( 'class' => 'wrbc-comparison__icon' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon() output. ?>
 								<?php endif; ?>
 								<span class="wrbc-comparison__card-main">
 									<span class="wrbc-comparison__label-row">
-										<span class="wrbc-comparison__card-label"><?php echo wrbc_rich( $row['label'] ); // phpcs:ignore ?></span>
-										<?php echo $has_desc && $desc_toggle ? $tip_html( $row['label'], $desc_id ) : ''; // phpcs:ignore -- escaped in the closure ?>
+										<span class="wrbc-comparison__card-label"><?php echo wrbc_rich( $row['label'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></span>
+										<?php echo $has_desc && $desc_toggle ? $tip_html( $row['label'], $desc_id ) : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the closure. ?>
 									</span>
 									<?php if ( $has_desc ) : ?>
-										<span class="wrbc-comparison__desc" id="<?php echo esc_attr( $desc_id ); ?>"<?php echo $desc_toggle ? ' data-wrbc-tip' : ''; ?>><?php echo wrbc_rich( $row['description'] ); // phpcs:ignore ?></span>
+										<span class="wrbc-comparison__desc" id="<?php echo esc_attr( $desc_id ); ?>"<?php echo $desc_toggle ? ' data-wrbc-tip' : ''; ?>><?php echo wrbc_rich( $row['description'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></span>
 									<?php endif; ?>
 								</span>
 								<?php if ( 'text' === $cell['type'] || ( 'partial' === $cell['type'] && $wrbc_cmp_filled( $cell['text'] ) ) ) : ?>
-									<span class="wrbc-comparison__card-value"><?php echo wrbc_rich( $cell['text'] ); // phpcs:ignore ?></span>
+									<span class="wrbc-comparison__card-value"><?php echo wrbc_rich( $cell['text'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?></span>
 								<?php endif; ?>
 								<?php if ( 'text' !== $cell['type'] ) : ?>
 									<span class="wrbc-sr-only">(<?php echo esc_html( $status[ $cell['type'] ] ); ?>)</span>

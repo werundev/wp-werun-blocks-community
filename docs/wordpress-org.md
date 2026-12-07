@@ -111,6 +111,7 @@ El equipo usa Plugin Check, herramientas propias e IA. **No tiene en cuenta los 
   - `wp_get_attachment_image()`;
   - el `$content` de bloques internos ya renderizados;
   - la salida de shortcodes de plugins de formularios.
+- **Un `phpcs:ignore` nombra siempre la regla y el motivo**: `// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper.`. Uno sin regla apaga todas las comprobaciones de la línea, y un escáner no puede saber qué se quiso justificar. Si la regla ya no salta en esa línea, la anotación se quita.
 
 ### 3.4 Sanitizar y validar la entrada
 
@@ -124,6 +125,7 @@ El equipo usa Plugin Check, herramientas propias e IA. **No tiene en cuenta los 
 
 - `Requires PHP` y `Requires at least` (cabecera del plugin y `readme.txt`) tienen que coincidir con lo que el código usa de verdad.
 - **No usar funciones de PHP 8** (`str_starts_with()`, `str_ends_with()`, `str_contains()`, `match`, nullsafe `?->`, etc.) si se declara 7.4, aunque WordPress tenga polyfill de algunas: la revisión lo marca igual.
+- **No llamar a un método o función propios como una palabra clave de PHP 8** (`match`, `enum`, `readonly`, `fn`). `self::match( … )` es válido en 7.4, pero los escáneres de compatibilidad lo leen como la expresión `match` y declaran que el plugin necesita PHP 8.0.
 - Pasar flags explícitos a `html_entity_decode()`, `htmlspecialchars()` y `htmlentities()`. Sus valores por defecto cambiaron en PHP 8.1.
 - Probar también en el PHP más nuevo que use un cliente. Por ejemplo, `ReflectionProperty::setAccessible()` no hace nada desde 8.1 y da un aviso de obsoleto en 8.5. Las librerías de `vendor/` se revisan aparte y se actualizan de su origen, no se parchean.
 - Verificarlo con PHPCompatibilityWP (ver el [checklist](#4-checklist-antes-de-enviar-o-publicar)).
@@ -379,3 +381,20 @@ Lo que quedaba abierto, también resuelto el mismo día:
 - La pantalla Integrations y el ícono del menú pasaron al design system Editorial de werun.dev: fondo claro, tinta casi negra, esquinas rectas y colores de estado (verde, azul, rojo).
 - La fuente cambió de Geist a Hanken Grotesk, incluida en el plugin (`assets/admin/fonts/`). La línea de copyright de `OFL.txt` se copió de la tabla `name` del propio archivo de la fuente, no de memoria.
 - En `.wordpress-org/` se rehicieron el ícono, los dos banners y la captura 8 (Integrations). Las capturas 1 a 7 muestran bloques y el editor, que no cambiaron.
+
+### 2026-12-07: auditoría automática de WP HealthKit sobre la 1.2.0 (1.2.1)
+
+El directorio de WP HealthKit publicó una auditoría del plugin hecha solo con escáneres (Wordfence, OSV, PHPCS, PHPStan, Semgrep, Psalm y compatibilidad): 166 hallazgos (0 críticos, 3 altos, 144 medios), riesgo "HIGH", y "Requires PHP 8.0" contra el 7.4 declarado. El detalle de cada hallazgo no es público.
+
+Se validó contra el código de la 1.2.0:
+
+| Punto del informe | Qué había | Qué se hizo | Regla |
+|---|---|---|---|
+| 144 hallazgos medios | Con las reglas de seguridad de WordPress, PHPCS da 0 errores si respeta los `phpcs:ignore` y unos 300 si los ignora, casi todos "salida sin escapar". Son salidas escapadas antes de imprimirse (`wrbc_rich()`, `esc_*`, bloques internos ya renderizados). 177 de esas anotaciones no nombraban la regla. | Todas nombran `WordPress.Security.EscapeOutput.OutputNotEscaped` y su motivo, después de seguir cada variable hasta donde se escapa. Se quitaron dos que ya no tapaban nada. | 3.3 |
+| 3 hallazgos altos | No se pueden identificar sin el detalle. Los candidatos (`readfile()` y `wp_redirect()` de las descargas protegidas, `parse_str()` del desbloqueo por formulario) se revisaron: solo actúan sobre datos firmados por el sitio. | Nada que corregir. | 3.2, 3.4 |
+| "Requires PHP 8.0" | El método `Provider::match()` y sus llamadas `self::match( … )`. PHPCompatibilityWP y PHPStan fijado en 7.4 no encuentran nada que pida PHP 8. | Renombrado a `matching()`. | 3.5 |
+| Vulnerabilidades conocidas | Ninguna en Wordfence ni en OSV. | Nada. | |
+
+Además se revisaron a mano todas las rutas REST, las consultas SQL, las peticiones externas y el guardado de claves: no apareció ninguna vulnerabilidad. La 1.2.1 no cambia el comportamiento del plugin.
+
+Pendiente: werun.Blocks tiene el mismo `Provider::match()` y anotaciones sin regla.

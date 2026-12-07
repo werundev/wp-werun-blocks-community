@@ -149,17 +149,17 @@ if ( '' !== $own_bg ) {
 // The panel is a region named by its question; the accordion drops the role
 // when more than six can be open at once (too many landmarks).
 ?>
-<div <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore ?>>
+<div <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
 	<details class="wrbc-acc-item__details"<?php echo ! empty( $a['openByDefault'] ) ? ' open' : ''; ?>>
 		<summary class="wrbc-acc-item__summary" id="<?php echo esc_attr( $uid ); ?>-q">
-			<?php echo $lead; // phpcs:ignore -- wrbc_icon() output ?>
-			<<?php echo esc_attr( $tag ); ?> class="wrbc-acc-item__question"><?php echo $question; // phpcs:ignore -- wp_kses() above ?></<?php echo esc_attr( $tag ); ?>>
+			<?php echo $lead; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon() output. ?>
+			<<?php echo esc_attr( $tag ); ?> class="wrbc-acc-item__question"><?php echo $question; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wp_kses() above. ?></<?php echo esc_attr( $tag ); ?>>
 			<?php if ( '' !== $toggle ) : ?>
-				<span class="wrbc-acc-item__toggle" aria-hidden="true"><?php echo $toggle; // phpcs:ignore ?></span>
+				<span class="wrbc-acc-item__toggle" aria-hidden="true"><?php echo $toggle; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_icon() output. ?></span>
 			<?php endif; ?>
 		</summary>
 		<div class="wrbc-acc-item__panel" role="region" aria-labelledby="<?php echo esc_attr( $uid ); ?>-q">
-			<div class="wrbc-acc-item__content"><?php echo $content; // phpcs:ignore -- rendered inner blocks ?></div>
+			<div class="wrbc-acc-item__content"><?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- rendered inner blocks. ?></div>
 		</div>
 	</details>
 </div>

@@ -219,34 +219,34 @@ $title_tag = in_array( $a['titleTag'] ?? '', array( 'p', 'h2', 'h3', 'h4', 'h5',
 $close_icon            = is_array( $a['closeIcon'] ?? null ) && ! empty( $a['closeIcon']['name'] ) ? $a['closeIcon'] : array( 'name' => 'x' );
 $close_icon['trigger'] = 'hover';
 ?>
-<div <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore -- escaped by core ?>>
+<div <?php echo get_block_wrapper_attributes( $extra ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped by core. ?>>
 	<div class="wrbc-notice__inner">
-		<?php echo wrbc_icon_wrap( $icon, 'none', 'wrbc-notice__icon' ); // phpcs:ignore -- generated SVG ?>
+		<?php echo wrbc_icon_wrap( $icon, 'none', 'wrbc-notice__icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- generated SVG. ?>
 		<div class="wrbc-notice__content">
 			<?php if ( ! $has_t && ! $has_m && '' !== $word ) : ?>
 				<span class="wrbc-sr-only"><?php echo esc_html( $word ); ?></span>
 			<?php endif; ?>
 			<?php if ( $has_t ) : ?>
-				<<?php echo $title_tag; // phpcs:ignore -- one of a fixed list ?> class="wrbc-notice__title" id="<?php echo esc_attr( $uid ); ?>-title">
+				<<?php echo $title_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- one of a fixed list. ?> class="wrbc-notice__title" id="<?php echo esc_attr( $uid ); ?>-title">
 					<?php if ( '' !== $word ) : ?>
 						<span class="wrbc-sr-only"><?php echo esc_html( $word ); ?> </span>
 					<?php endif; ?>
-					<?php echo wrbc_rich( $title ); // phpcs:ignore ?>
-				</<?php echo $title_tag; // phpcs:ignore -- one of a fixed list ?>>
+					<?php echo wrbc_rich( $title ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?>
+				</<?php echo $title_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- one of a fixed list. ?>>
 			<?php endif; ?>
 			<?php if ( $has_m ) : ?>
 				<p class="wrbc-notice__message">
 					<?php if ( ! $has_t && '' !== $word ) : ?>
 						<span class="wrbc-sr-only"><?php echo esc_html( $word ); ?> </span>
 					<?php endif; ?>
-					<?php echo wrbc_rich( $message ); // phpcs:ignore ?>
+					<?php echo wrbc_rich( $message ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?>
 				</p>
 			<?php endif; ?>
 		</div>
 		<?php if ( $link ) : ?>
 			<?php $link_class = 'button' === ( $a['linkStyle'] ?? '' ) ? 'wrbc-btn wrbc-notice__button' : 'wrbc-notice__link'; ?>
-			<a class="<?php echo esc_attr( $link_class ); ?>" <?php echo wrbc_link_attrs( wrbc_text( $a['linkUrl'] ?? '' ), wrbc_on( $a, 'linkNewTab', false ) ); // phpcs:ignore -- escaped in the helper ?>>
-				<?php echo wrbc_rich( $a['linkLabel'] ); // phpcs:ignore ?>
+			<a class="<?php echo esc_attr( $link_class ); ?>" <?php echo wrbc_link_attrs( wrbc_text( $a['linkUrl'] ?? '' ), wrbc_on( $a, 'linkNewTab', false ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in the helper. ?>>
+				<?php echo wrbc_rich( $a['linkLabel'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- wrbc_rich() runs wp_kses_post(). ?>
 				<?php if ( wrbc_on( $a, 'linkNewTab', false ) ) : ?>
 					<span class="wrbc-sr-only"><?php esc_html_e( '(opens in a new tab)', 'werun-blocks-community' ); ?></span>
 				<?php endif; ?>
@@ -255,7 +255,7 @@ $close_icon['trigger'] = 'hover';
 		<?php if ( $dismiss ) : ?>
 			<?php // Shown by view.js: without JavaScript it could not close anything. ?>
 			<button type="button" class="wrbc-notice__close" data-wrbc-notice-close hidden aria-label="<?php echo esc_attr( $has_t ? sprintf( /* translators: %s: notice title. */ __( 'Dismiss: %s', 'werun-blocks-community' ), wp_strip_all_tags( $title ) ) : __( 'Dismiss notice', 'werun-blocks-community' ) ); ?>">
-				<?php echo wrbc_icon( $close_icon ); // phpcs:ignore -- generated SVG ?>
+				<?php echo wrbc_icon( $close_icon ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- generated SVG. ?>
 			</button>
 		<?php endif; ?>
 	</div>

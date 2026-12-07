@@ -46,7 +46,7 @@ final class Typeform extends Provider {
 		if ( preg_match( '#^https://[a-z0-9-]+\.typeform\.com/to/([A-Za-z0-9]{4,16})(?:[?\#].*)?$#', $value, $m ) ) {
 			$value = $m[1];
 		}
-		$id = self::match( $value, '/^[A-Za-z0-9]{4,16}$/' );
+		$id = self::matching( $value, '/^[A-Za-z0-9]{4,16}$/' );
 		if ( null === $id ) {
 			return null;
 		}
